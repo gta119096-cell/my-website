@@ -1,0 +1,6 @@
+{
+  "name": "DeepSeek",
+  "description": "Assistant IA conversationnel intelligent avec mode réflexion approfondie, recherche web et prise en charge multilingue.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #151517;
+    color: #f4f4f5;
+    font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Markdown message typography */
+.ai-markdown p {
+  margin-top: 0.65em;
+  margin-bottom: 0.65em;
+  line-height: 1.7;
+}
+
+.ai-markdown p:first-child {
+  margin-top: 0;
+}
+
+.ai-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.ai-markdown h1,
+.ai-markdown h2,
+.ai-markdown h3,
+.ai-markdown h4 {
+  font-weight: 600;
+  color: #fafafa;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  line-height: 1.35;
+}
+
+.ai-markdown h1 {
+  font-size: 1.25rem;
+}
+
+.ai-markdown h2 {
+  font-size: 1.125rem;
+}
+
+.ai-markdown h3 {
+  font-size: 1rem;
+}
+
+.ai-markdown ul,
+.ai-markdown ol {
+  margin-top: 0.5em;
+  margin-bottom: 0.75em;
+  padding-inline-start: 1.4em;
+}
+
+.ai-markdown ul {
+  list-style-type: disc;
+}
+
+.ai-markdown ol {
+  list-style-type: decimal;
+}
+
+.ai-markdown li {
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+  line-height: 1.65;
+}
+
+.ai-markdown blockquote {
+  margin: 0.85em 0;
+  padding: 0.5em 1em;
+  border-radius: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+}
+
+.ai-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-markdown th,
+.ai-markdown td {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+}
+
+.ai-markdown th {
+  background-color: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.ai-markdown hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 1.25em 0;
+}
+
+.ai-markdown a {
+  color: #6e8bff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ai-markdown a:hover {
+  color: #93a8ff;
+}
+
+/* Endless Black & Purple Fire Animation (GPU transform & opacity only) */
+@keyframes purpleFireRise {
+  0% {
+    transform: translate3d(0, 12%, 0) scale(1, 0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-2%, -8%, 0) scale(1.06, 1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(2%, -18%, 0) scale(0.98, 1.02);
+    opacity: 0.4;
+  }
+}
+
+@keyframes purpleFlameSweep {
+  0% {
+    transform: translate3d(-6%, 4%, 0) rotate(-3deg) scale(1.02);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(6%, -6%, 0) rotate(3deg) scale(1.09);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-6%, 4%, 0) rotate(-3deg) scale(1.02);
+    opacity: 0.55;
+  }
+}
+
+@keyframes emberFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(18px, -160px, 0) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.animate-purple-fire-rise {
+  animation: purpleFireRise 7s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.animate-purple-flame-sweep {
+  animation: purpleFlameSweep 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ember-float {
+  animation: emberFloat 4.8s linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-purple-fire-rise,
+  .animate-purple-flame-sweep,
+  .animate-ember-float {
+    animation: none;
+  }
+}
+
